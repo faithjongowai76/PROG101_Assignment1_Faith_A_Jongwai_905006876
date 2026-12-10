@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+<attributes>
+<attribute name="name" value="CWMS - Submit Waste Request"/>
+<attribute name="authors" value="CWMS Assignment"/>
+<attribute name="about" value="Accepts request details and repeats input until valid."/>
+</attributes>
+<function name="Main" type="None" variable="">
+<parameters/>
+<body>
+<declare name="residentName" type="String" array="False" size=""/>
+<declare name="community" type="String" array="False" size=""/>
+<declare name="wasteType" type="String" array="False" size=""/>
+<declare name="quantity" type="Real" array="False" size=""/>
+<declare name="requestID" type="Integer" array="False" size=""/>
+<declare name="isValid" type="Boolean" array="False" size=""/>
+<declare name="tryAgain" type="String" array="False" size=""/>
+<assign variable="requestID" expression="1001"/>
+<assign variable="isValid" expression="False"/>
+<output expression="&quot;SUBMIT WASTE COLLECTION REQUEST&quot;" newline="True"/>
+<while expression="isValid = False">
+<output expression="&quot;Enter resident name:&quot;" newline="True"/>
+<input variable="residentName"/>
+<output expression="&quot;Enter community:&quot;" newline="True"/>
+<input variable="community"/>
+<output expression="&quot;Enter waste type: Household, Plastic, or Organic&quot;" newline="True"/>
+<input variable="wasteType"/>
+<output expression="&quot;Enter estimated quantity in bags:&quot;" newline="True"/>
+<input variable="quantity"/>
+<assign variable="isValid" expression="residentName &lt;&gt; &quot;&quot; AND community &lt;&gt; &quot;&quot; AND quantity &gt; 0 AND (wasteType = &quot;Household&quot; OR wasteType = &quot;Plastic&quot; OR wasteType = &quot;Organic&quot;)"/>
+<if expression="isValid = True">
+<then>
+<output expression="&quot;Request submitted successfully.&quot;" newline="True"/>
+<output expression="&quot;Request ID:&quot;" newline="True"/>
+<output expression="requestID" newline="True"/>
+<output expression="&quot;Collection Status: Pending&quot;" newline="True"/>
+</then>
+<else>
+<output expression="&quot;Invalid information. Please enter the details again.&quot;" newline="True"/>
+</else>
+</if>
+</while>
+<output expression="&quot;Request submission completed.&quot;" newline="True"/>
+</body>
+</function>
+</flowgorithm>

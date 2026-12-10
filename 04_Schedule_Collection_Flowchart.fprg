@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+<attributes>
+<attribute name="name" value="CWMS - Schedule Collection"/>
+<attribute name="authors" value="CWMS Assignment"/>
+<attribute name="about" value="Checks a request status and schedules pending requests."/>
+</attributes>
+<function name="Main" type="None" variable="">
+<parameters/>
+<body>
+<declare name="requestID" type="Integer" array="False" size=""/>
+<declare name="status" type="String" array="False" size=""/>
+<declare name="collectionDate" type="String" array="False" size=""/>
+<declare name="isValid" type="Boolean" array="False" size=""/>
+<output expression="&quot;SCHEDULE WASTE COLLECTION&quot;" newline="True"/>
+<output expression="&quot;Enter request ID:&quot;" newline="True"/>
+<input variable="requestID"/>
+<output expression="&quot;Enter current request status (Pending/Scheduled/Completed):&quot;" newline="True"/>
+<input variable="status"/>
+<if expression="status = &quot;Pending&quot;">
+<then>
+<output expression="&quot;Enter collection date:&quot;" newline="True"/>
+<input variable="collectionDate"/>
+<assign variable="isValid" expression="collectionDate &lt;&gt; &quot;&quot;"/>
+<if expression="isValid = True">
+<then>
+<assign variable="status" expression="&quot;Scheduled&quot;"/>
+<output expression="&quot;Collection scheduled successfully.&quot;" newline="True"/>
+<output expression="&quot;Request ID:&quot;" newline="True"/>
+<output expression="requestID" newline="True"/>
+<output expression="&quot;New status: Scheduled&quot;" newline="True"/>
+<output expression="&quot;Collection date:&quot;" newline="True"/>
+<output expression="collectionDate" newline="True"/>
+</then>
+<else>
+<output expression="&quot;Invalid date. Request remains Pending.&quot;" newline="True"/>
+</else>
+</if>
+</then>
+<else>
+<output expression="&quot;Only Pending requests can be scheduled.&quot;" newline="True"/>
+</else>
+</if>
+<output expression="&quot;Scheduling process finished.&quot;" newline="True"/>
+</body>
+</function>
+</flowgorithm>

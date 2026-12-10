@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+<attributes>
+<attribute name="name" value="CWMS - Register Resident"/>
+<attribute name="authors" value="CWMS Assignment"/>
+<attribute name="about" value="Collects and validates resident name and community."/>
+</attributes>
+<function name="Main" type="None" variable="">
+<parameters/>
+<body>
+<declare name="residentName" type="String" array="False" size=""/>
+<declare name="community" type="String" array="False" size=""/>
+<declare name="isValid" type="Boolean" array="False" size=""/>
+<output expression="&quot;RESIDENT REGISTRATION&quot;" newline="True"/>
+<output expression="&quot;Enter resident name:&quot;" newline="True"/>
+<input variable="residentName"/>
+<output expression="&quot;Enter community location:&quot;" newline="True"/>
+<input variable="community"/>
+<assign variable="isValid" expression="residentName &lt;&gt; &quot;&quot; AND community &lt;&gt; &quot;&quot;"/>
+<if expression="isValid = True">
+<then>
+<output expression="&quot;Resident registered successfully.&quot;" newline="True"/>
+<output expression="residentName" newline="True"/>
+<output expression="community" newline="True"/>
+</then>
+<else>
+<output expression="&quot;Invalid information. Name and community are required.&quot;" newline="True"/>
+</else>
+</if>
+<output expression="&quot;Registration process finished.&quot;" newline="True"/>
+</body>
+</function>
+</flowgorithm>

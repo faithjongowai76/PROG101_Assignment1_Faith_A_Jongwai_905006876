@@ -1,0 +1,172 @@
+PROG101 – PRINCIPLES OF PROGRAMMING LOGIC AND DESIGN
+PROJECT: COMMUNITY WASTE MANAGEMENT SYSTEM (CWMS)
+STUDENT: FAITH A JONGWAI
+STUDENT ID: 905006876
+
+ALGORITHM: COMMUNITY WASTE MANAGEMENT SYSTEM
+
+CONSTANT MAX_REQUESTS = 100
+
+DECLARE menuChoice AS INTEGER
+DECLARE requestCount AS INTEGER
+DECLARE nextRequestID AS INTEGER
+DECLARE continueSystem AS BOOLEAN
+
+BEGIN
+    requestCount = 0
+    nextRequestID = 1001
+    continueSystem = TRUE
+
+    WHILE continueSystem = TRUE
+        OUTPUT "COMMUNITY WASTE MANAGEMENT SYSTEM"
+        OUTPUT "1. Register Resident"
+        OUTPUT "2. Submit Waste Request"
+        OUTPUT "3. Schedule Collection"
+        OUTPUT "4. Update Collection Status"
+        OUTPUT "5. Exit System"
+        INPUT menuChoice
+
+        IF menuChoice = 1 THEN
+            CALL RegisterResident()
+        ELSE IF menuChoice = 2 THEN
+            CALL SubmitWasteRequest()
+        ELSE IF menuChoice = 3 THEN
+            CALL ScheduleCollection()
+        ELSE IF menuChoice = 4 THEN
+            CALL UpdateCollectionStatus()
+        ELSE IF menuChoice = 5 THEN
+            continueSystem = FALSE
+            OUTPUT "Thank you for using CWMS."
+        ELSE
+            OUTPUT "Invalid menu option. Try again."
+        END IF
+    END WHILE
+END
+
+
+FUNCTION RegisterResident()
+    DECLARE name AS STRING
+    DECLARE location AS STRING
+
+    OUTPUT "Enter resident name:"
+    INPUT name
+    OUTPUT "Enter community location:"
+    INPUT location
+
+    IF name <> "" AND location <> "" THEN
+        OUTPUT "Resident registered successfully."
+    ELSE
+        OUTPUT "Invalid information. Please try again."
+    END IF
+END FUNCTION
+
+
+FUNCTION SubmitWasteRequest()
+    DECLARE name AS STRING
+    DECLARE location AS STRING
+    DECLARE type AS STRING
+    DECLARE amount AS REAL
+
+    IF requestCount < MAX_REQUESTS THEN
+        OUTPUT "Enter resident name:"
+        INPUT name
+        OUTPUT "Enter community:"
+        INPUT location
+        OUTPUT "Enter waste type (Household, Plastic, Organic):"
+        INPUT type
+        OUTPUT "Enter estimated quantity in bags:"
+        INPUT amount
+
+        IF name <> "" AND location <> "" AND amount > 0 AND
+           (type = "Household" OR type = "Plastic" OR type = "Organic") THEN
+            requestCount = requestCount + 1
+            residentName[requestCount] = name
+            community[requestCount] = location
+            wasteType[requestCount] = type
+            quantity[requestCount] = amount
+            requestID[requestCount] = nextRequestID
+            status[requestCount] = "Pending"
+
+            OUTPUT "Request submitted successfully."
+            OUTPUT "Request ID:"
+            OUTPUT nextRequestID
+            OUTPUT "Collection Status: Pending"
+
+            nextRequestID = nextRequestID + 1
+        ELSE
+            OUTPUT "Invalid information. Request rejected."
+        END IF
+    ELSE
+        OUTPUT "Request storage is full."
+    END IF
+END FUNCTION
+
+
+FUNCTION ScheduleCollection()
+    DECLARE i AS INTEGER
+    DECLARE date AS STRING
+    DECLARE found AS BOOLEAN
+
+    found = FALSE
+
+    FOR i = 1 TO requestCount
+        IF status[i] = "Pending" THEN
+            OUTPUT "Request ID:"
+            OUTPUT requestID[i]
+            OUTPUT "Resident:"
+            OUTPUT residentName[i]
+            OUTPUT "Community:"
+            OUTPUT community[i]
+            OUTPUT "Waste Type:"
+            OUTPUT wasteType[i]
+
+            OUTPUT "Enter collection date:"
+            INPUT date
+
+            IF date <> "" THEN
+                collectionDate[i] = date
+                status[i] = "Scheduled"
+                found = TRUE
+                OUTPUT "Collection scheduled successfully."
+            ELSE
+                OUTPUT "Invalid date. Request remains pending."
+            END IF
+        END IF
+    END FOR
+
+    IF found = FALSE THEN
+        OUTPUT "No collection requests were scheduled."
+    END IF
+END FUNCTION
+
+
+FUNCTION UpdateCollectionStatus()
+    DECLARE searchID AS INTEGER
+    DECLARE i AS INTEGER
+    DECLARE found AS BOOLEAN
+
+    found = FALSE
+
+    OUTPUT "Enter request ID:"
+    INPUT searchID
+
+    FOR i = 1 TO requestCount
+        IF requestID[i] = searchID THEN
+            found = TRUE
+
+            IF status[i] = "Scheduled" THEN
+                status[i] = "Completed"
+                OUTPUT "Collection completed successfully."
+            ELSE
+                OUTPUT "Request must be scheduled first."
+            END IF
+
+            OUTPUT "Current Status:"
+            OUTPUT status[i]
+        END IF
+    END FOR
+
+    IF found = FALSE THEN
+        OUTPUT "Request ID not found."
+    END IF
+END FUNCTION

@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+<attributes>
+<attribute name="name" value="CWMS - Main System"/>
+<attribute name="authors" value="CWMS Assignment"/>
+<attribute name="about" value="Main menu with a WHILE loop and menu decisions."/>
+</attributes>
+<function name="Main" type="None" variable="">
+<parameters/>
+<body>
+<declare name="menuChoice" type="Integer" array="False" size=""/>
+<declare name="continueSystem" type="Boolean" array="False" size=""/>
+<assign variable="continueSystem" expression="True"/>
+<while expression="continueSystem = True">
+<output expression="&quot;COMMUNITY WASTE MANAGEMENT SYSTEM&quot;" newline="True"/>
+<output expression="&quot;1. Register Resident&quot;" newline="True"/>
+<output expression="&quot;2. Submit Waste Request&quot;" newline="True"/>
+<output expression="&quot;3. Schedule Collection&quot;" newline="True"/>
+<output expression="&quot;4. Update Collection Status&quot;" newline="True"/>
+<output expression="&quot;5. Exit System&quot;" newline="True"/>
+<output expression="&quot;Enter menu option:&quot;" newline="True"/>
+<input variable="menuChoice"/>
+<if expression="menuChoice = 1">
+<then>
+<output expression="&quot;Register Resident module selected.&quot;" newline="True"/>
+</then>
+<else>
+<if expression="menuChoice = 2">
+<then>
+<output expression="&quot;Submit Waste Request module selected.&quot;" newline="True"/>
+</then>
+<else>
+<if expression="menuChoice = 3">
+<then>
+<output expression="&quot;Schedule Collection module selected.&quot;" newline="True"/>
+</then>
+<else>
+<if expression="menuChoice = 4">
+<then>
+<output expression="&quot;Update Collection Status module selected.&quot;" newline="True"/>
+</then>
+<else>
+<if expression="menuChoice = 5">
+<then>
+<assign variable="continueSystem" expression="False"/>
+<output expression="&quot;Thank you for using CWMS.&quot;" newline="True"/>
+</then>
+<else>
+<output expression="&quot;Invalid menu option. Please try again.&quot;" newline="True"/>
+</else>
+</if>
+</else>
+</if>
+</else>
+</if>
+</else>
+</if>
+</else>
+</if>
+</while>
+<output expression="&quot;System stopped.&quot;" newline="True"/>
+</body>
+</function>
+</flowgorithm>

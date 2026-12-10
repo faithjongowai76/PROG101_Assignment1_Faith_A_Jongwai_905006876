@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+<attributes>
+<attribute name="name" value="CWMS - Update Collection Status"/>
+<attribute name="authors" value="CWMS Assignment"/>
+<attribute name="about" value="Updates a scheduled request to Completed after checking its status."/>
+</attributes>
+<function name="Main" type="None" variable="">
+<parameters/>
+<body>
+<declare name="requestID" type="Integer" array="False" size=""/>
+<declare name="status" type="String" array="False" size=""/>
+<declare name="found" type="Boolean" array="False" size=""/>
+<output expression="&quot;UPDATE COLLECTION STATUS&quot;" newline="True"/>
+<output expression="&quot;Enter request ID:&quot;" newline="True"/>
+<input variable="requestID"/>
+<output expression="&quot;Enter current request status (Pending/Scheduled/Completed):&quot;" newline="True"/>
+<input variable="status"/>
+<assign variable="found" expression="requestID &gt; 0"/>
+<if expression="found = True">
+<then>
+<if expression="status = &quot;Scheduled&quot;">
+<then>
+<assign variable="status" expression="&quot;Completed&quot;"/>
+<output expression="&quot;Collection completed successfully.&quot;" newline="True"/>
+<output expression="&quot;Updated status: Completed&quot;" newline="True"/>
+</then>
+<else>
+<output expression="&quot;Request must be Scheduled before it can be marked Completed.&quot;" newline="True"/>
+<output expression="&quot;Current status:&quot;" newline="True"/>
+<output expression="status" newline="True"/>
+</else>
+</if>
+</then>
+<else>
+<output expression="&quot;Request ID not found.&quot;" newline="True"/>
+</else>
+</if>
+<output expression="&quot;Status update process finished.&quot;" newline="True"/>
+</body>
+</function>
+</flowgorithm>
